@@ -1,5 +1,6 @@
-import { ChartColumn, Dices, History } from 'lucide-react';
+import { ChartColumn, Dices, History, Target } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import Aciertos from './Aciertos.jsx';
 import Cargando from './Cargando.jsx';
 import { cargarSorteos } from './datos.js';
 import Estadisticas from './Estadisticas.jsx';
@@ -15,6 +16,7 @@ const PESTANAS = {
   proximo: ['Próximo', Dices],
   historico: ['Histórico', History],
   estadisticas: ['Estadísticas', ChartColumn],
+  aciertos: ['Aciertos', Target],
 };
 
 const pestanaDelHash = () => {
@@ -97,6 +99,7 @@ export default function App() {
             {pestana === 'proximo' && <Proximo historia={historia} ventana={ventana} />}
             {pestana === 'historico' && <Historico sorteos={historia} tipo={tipo} />}
             {pestana === 'estadisticas' && <Estadisticas historia={historia} ventana={ventana} />}
+            {pestana === 'aciertos' && <Aciertos historia={historia} ventana={ventana} />}
           </>
         )}
       </main>

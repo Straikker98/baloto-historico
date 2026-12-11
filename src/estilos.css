@@ -82,7 +82,7 @@ header :focus-visible { outline-color: #fff; }
   left: 50%;
   translate: -50% 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   width: min(100% - 1rem, 32rem);
   padding: 0.375rem;
   border-radius: 1.5rem;
@@ -197,3 +197,9 @@ tbody th span { display: block; font-weight: 400; }
   .siguiente strong { font-size: 0.9375rem; }
   .selector { margin-top: 0.25rem; }
 }
+
+.seguimiento { display: grid; gap: 0.875rem; margin: 0; padding: 0; list-style: none; }
+.seguimiento li:not(.bola) { padding: 1rem 0.75rem; border-radius: 1rem; background: var(--panel); box-shadow: var(--sombra); }
+.seguimiento h3 { margin: 0; font-size: 1rem; }
+.seguimiento p { margin: 0.75rem 0 0.375rem; font-size: 0.875rem; }
+.bola.falla { opacity: 0.3; }
