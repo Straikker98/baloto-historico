@@ -46,6 +46,8 @@ header::after { display: none; width: 3.5rem; height: 3.5rem; bottom: 4.5rem; ri
 header .contenido { position: relative; z-index: 1; }
 h1 { font-family: var(--titulo); font-size: clamp(1.625rem, 8vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 0.75rem; max-width: 13ch; text-wrap: balance; }
 header p { margin: 0 0 0.5rem; font-size: 0.9375rem; }
+header .siguiente { display: inline-grid; margin: 0 0 0.75rem; padding: 0.625rem 1rem; border-radius: 1rem; background: #fff; color: var(--suave); font-size: 0.8125rem; font-weight: 600; }
+.siguiente strong { display: block; font-family: var(--titulo); font-size: 1.0625rem; color: var(--acento); }
 h2 { font-family: var(--titulo); font-size: 1.125rem; letter-spacing: -0.02em; line-height: 1.3; margin: 1.75rem 0 0.5rem; text-wrap: balance; }
 .suave { color: var(--suave); font-size: 0.875rem; }
 

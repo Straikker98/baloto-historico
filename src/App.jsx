@@ -2,9 +2,10 @@ import { ChartColumn, Dices, History } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { cargarSorteos } from './datos.js';
 import Estadisticas from './Estadisticas.jsx';
-import { fechaLarga } from './formato.js';
+import { fechaConDia, fechaLarga } from './formato.js';
 import Historico from './Historico.jsx';
 import { delJuego } from './logica/estadisticas.js';
+import { hoyEnColombia, proximoSorteo } from './logica/proximo.js';
 import Proximo from './Proximo.jsx';
 import Ventana from './Ventana.jsx';
 
@@ -50,6 +51,15 @@ export default function App() {
       <header>
         <div className="contenido">
           <h1>Histórico de sorteos</h1>
+          {ultima && (
+            <p className="siguiente">
+              Próximo sorteo
+              <strong>
+                {proximoSorteo(hoyEnColombia(), ultima) === hoyEnColombia() ? 'Hoy, ' : ''}
+                {fechaConDia(proximoSorteo(hoyEnColombia(), ultima))}
+              </strong>
+            </p>
+          )}
           {ultima && <p>Último sorteo cargado: {fechaLarga(ultima)}</p>}
           <div className="selector" role="group" aria-label="Juego">
             {TIPOS.map((t) => (
