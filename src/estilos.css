@@ -140,6 +140,7 @@ main > section > h2:first-child { margin-top: 0.5rem; }
 
 .filtros { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; padding: 1rem; background: var(--panel); border-radius: 1rem; box-shadow: var(--sombra); }
 .filtros label, .orden { display: grid; gap: 0.25rem; font-size: 0.8125rem; font-weight: 700; color: var(--suave); }
+.orden select { font-size: 1rem; }
 .filtros input, .filtros select { width: 100%; font-size: 1rem; font-weight: 500; background: var(--tinte); }
 .filtros button { grid-column: 1 / -1; background: var(--acento); color: #fff; }
 
@@ -182,4 +183,17 @@ tbody th span { display: block; font-weight: 400; }
 @media (prefers-reduced-motion: reduce) {
   .silueta { animation: none; }
   .spinner::before { animation-duration: 3s; }
+}
+
+/* Celular acostado: encabezado compacto para que se vea el contenido. */
+@media (max-height: 30rem) {
+  header { padding: 0.75rem 0 2.25rem; }
+  h1 { max-width: none; font-size: 1.25rem; margin-bottom: 0.25rem; }
+  header p, header .siguiente { margin-bottom: 0.25rem; }
+  header .siguiente { display: inline-flex; align-items: baseline; gap: 0.5rem; padding: 0.25rem 0.75rem; }
+  .pestanas a { align-content: center; min-height: 2.5rem; padding: 0; }
+  .pestanas a svg { display: none; }
+  .app { padding-bottom: 4.5rem; }
+  .siguiente strong { font-size: 0.9375rem; }
+  .selector { margin-top: 0.25rem; }
 }
