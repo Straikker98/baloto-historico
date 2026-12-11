@@ -1,5 +1,6 @@
 import { ChartColumn, Dices, History } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import Cargando from './Cargando.jsx';
 import { cargarSorteos } from './datos.js';
 import Estadisticas from './Estadisticas.jsx';
 import { fechaConDia, fechaLarga } from './formato.js';
@@ -88,7 +89,7 @@ export default function App() {
           </div>
         )}
 
-        {!datos && !error && <p className="suave">Cargando sorteos…</p>}
+        {!datos && !error && <Cargando />}
 
         {datos && (
           <>
