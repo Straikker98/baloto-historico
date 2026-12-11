@@ -1,0 +1,161 @@
+:root {
+  color-scheme: light;
+  --texto: oklch(26% 0.07 290);
+  --suave: oklch(47% 0.06 290);
+  --panel: #fff;
+  --titulo: 'Unbounded Variable', system-ui, sans-serif;
+  font-family: 'Figtree Variable', system-ui, sans-serif;
+  color: var(--texto);
+}
+/* El color de toda la app cambia con el juego. */
+.app { --h: 305; --h2: 355; }
+.app.revancha { --h: 235; --h2: 175; }
+.app {
+  --acento: oklch(50% 0.21 var(--h));
+  --tinte: oklch(95% 0.035 var(--h));
+  --sombra: 0 10px 28px -12px oklch(40% 0.15 var(--h) / 0.35);
+  min-height: 100vh;
+  padding-bottom: 6rem;
+  background:
+    radial-gradient(40rem 26rem at 0% 45%, oklch(91% 0.09 var(--h2) / 0.55), transparent 70%),
+    radial-gradient(36rem 30rem at 100% 85%, oklch(92% 0.11 85 / 0.5), transparent 70%),
+    oklch(97% 0.018 var(--h));
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.contenido { max-width: 42rem; margin: 0 auto; padding: 0 1rem; }
+
+header {
+  position: relative;
+  overflow: hidden;
+  padding: 1.75rem 0 3.25rem;
+  color: #fff;
+  background: linear-gradient(125deg, oklch(47% 0.23 var(--h)), oklch(55% 0.19 var(--h2)));
+  border-radius: 0 0 2rem 2rem;
+}
+/* Dos esferas de fondo: solo adorno. */
+header::before, header::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, oklch(92% 0.1 85), oklch(72% 0.19 50) 70%);
+}
+header::before { width: 9rem; height: 9rem; top: -3.5rem; right: -2.5rem; }
+header::after { display: none; width: 3.5rem; height: 3.5rem; bottom: 4.5rem; right: 1.5rem; background: radial-gradient(circle at 32% 28%, oklch(95% 0.08 170), oklch(70% 0.14 190) 70%); }
+@media (min-width: 40rem) { header::after { display: block; } }
+header .contenido { position: relative; z-index: 1; }
+h1 { font-family: var(--titulo); font-size: clamp(1.625rem, 8vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 0.75rem; max-width: 13ch; text-wrap: balance; }
+header p { margin: 0 0 0.5rem; font-size: 0.9375rem; }
+h2 { font-family: var(--titulo); font-size: 1.125rem; letter-spacing: -0.02em; line-height: 1.3; margin: 1.75rem 0 0.5rem; text-wrap: balance; }
+.suave { color: var(--suave); font-size: 0.875rem; }
+
+button, input, select {
+  font: inherit;
+  color: var(--texto);
+  min-height: 2.75rem;
+  min-width: 0;
+  border: 2px solid transparent;
+  border-radius: 0.875rem;
+  background: var(--panel);
+  padding: 0 0.75rem;
+}
+button { cursor: pointer; font-weight: 700; }
+button:disabled { opacity: 0.4; cursor: default; }
+button:not(:disabled):active { transform: scale(0.97); }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+header :focus-visible { outline-color: #fff; }
+
+.selector { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; margin-top: 0.75rem; padding: 0.3125rem; border-radius: 1.25rem; background: oklch(25% 0.12 var(--h) / 0.4); }
+.selector button { font-family: var(--titulo); font-size: 0.9375rem; background: transparent; color: #fff; }
+.selector [aria-pressed='true'] { background: #fff; color: var(--acento); }
+
+.ventana { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+.ventana button { flex: 1; font-size: 0.875rem; border-color: var(--tinte); color: var(--suave); }
+.ventana [aria-pressed='true'] { background: var(--acento); border-color: var(--acento); color: #fff; }
+
+.pestanas {
+  position: fixed;
+  z-index: 2;
+  bottom: max(0.625rem, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(100% - 1rem, 32rem);
+  padding: 0.375rem;
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: 0 12px 32px -8px oklch(30% 0.12 var(--h) / 0.35);
+}
+.pestanas a { display: grid; justify-items: center; gap: 0.125rem; padding: 0.5rem 0; border-radius: 1.125rem; color: var(--suave); text-decoration: none; font-size: clamp(0.625rem, 2.9vw, 0.8125rem); font-weight: 700; }
+.pestanas a[aria-current] { background: var(--acento); color: #fff; }
+main { padding-top: 0; }
+header + .pestanas + main { margin-top: -1.5rem; position: relative; z-index: 1; }
+
+.aviso { border-radius: 1rem; background: var(--tinte); padding: 0.875rem 1rem; font-size: 0.875rem; }
+main > .ventana { padding: 0.375rem; border-radius: 1.25rem; background: #fff; box-shadow: var(--sombra); }
+main > section > h2:first-child { margin-top: 0.5rem; }
+
+/* Bolas: esfera del color de su decena con disco blanco para el número. */
+.d0 { --c: oklch(65% 0.23 355); }
+.d1 { --c: oklch(72% 0.18 55); }
+.d2 { --c: oklch(68% 0.18 145); }
+.d3 { --c: oklch(65% 0.16 240); }
+.d4 { --c: oklch(58% 0.22 300); }
+.sb { --c: oklch(33% 0.11 285); }
+.bola {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--t);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-family: var(--titulo);
+  font-size: calc(var(--t) * 0.31);
+  font-weight: 700;
+  color: var(--texto);
+  background:
+    radial-gradient(circle, #fff 0 52%, transparent 54%),
+    radial-gradient(circle at 30% 25%, color-mix(in oklab, var(--c), white 55%), var(--c) 48%, color-mix(in oklab, var(--c), black 22%));
+  box-shadow: 0 4px 8px -3px color-mix(in oklab, var(--c), black 35%);
+}
+.bolas { --t: clamp(1.6rem, 8vw, 2.5rem); display: flex; gap: 0.1875rem; margin: 0; padding: 0; list-style: none; }
+.bolas .sb { margin-left: 0.3125rem; }
+
+.jugadas { display: grid; gap: 0.875rem; padding: 0; list-style: none; }
+.jugadas > li { --f: 55; overflow: clip; display: grid; justify-items: center; gap: 0.875rem; padding: 1rem 0.5rem 1.25rem; border-radius: 1rem; background: oklch(91% 0.075 var(--f)); }
+.jugadas > li:nth-child(5n + 2) { --f: 165; }
+.jugadas > li:nth-child(5n + 3) { --f: 235; }
+.jugadas > li:nth-child(5n + 4) { --f: 350; }
+.jugadas > li:nth-child(5n + 5) { --f: 105; }
+.puesto { justify-self: stretch; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem; padding: 0 0.5rem; font-size: 0.8125rem; }
+.puesto strong { font-family: var(--titulo); font-size: 0.875rem; }
+.jugadas .bolas { --t: clamp(2.25rem, 12vw, 3.5rem); gap: 0.25rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .jugadas .bola { animation: rodar 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(var(--i) * 70ms); }
+}
+@keyframes rodar { from { transform: translateX(3rem) rotate(240deg); opacity: 0; } }
+
+.filtros { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; padding: 1rem; background: var(--panel); border-radius: 1rem; box-shadow: var(--sombra); }
+.filtros label, .orden { display: grid; gap: 0.25rem; font-size: 0.8125rem; font-weight: 700; color: var(--suave); }
+.filtros input, .filtros select { width: 100%; font-size: 1rem; font-weight: 500; background: var(--tinte); }
+.filtros button { grid-column: 1 / -1; background: var(--acento); color: #fff; }
+
+table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 1rem; overflow: hidden; box-shadow: var(--sombra); }
+th, td { padding: 0.75rem 0.375rem; border-bottom: 1px solid var(--tinte); text-align: left; }
+th:first-child { padding-left: 0.625rem; }
+tr:last-child > * { border-bottom: 0; }
+thead th { font-size: 0.8125rem; background: var(--tinte); }
+tbody th span { display: block; font-weight: 400; }
+.derecha { text-align: right; font-variant-numeric: tabular-nums; }
+.paginas { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 1rem; font-size: 0.875rem; }
+.paginas button { box-shadow: var(--sombra); color: var(--acento); }
+
+.mosaico { display: grid; grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr)); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.mosaico li { display: grid; justify-items: center; gap: 0.25rem; padding: 0.75rem 0.5rem 0.5rem; border-radius: 1rem; background: color-mix(in oklab, var(--c), white 86%); font-variant-numeric: tabular-nums; }
+.mosaico .bola { --t: 3rem; }
+.veces { font-size: 0.8125rem; font-weight: 700; }
+.nivel { width: 100%; height: 0.375rem; border-radius: 1rem; background: #fff; }
+.nivel span { display: block; height: 100%; border-radius: 1rem; background: var(--c); }
+.mosaico .suave { font-size: 0.75rem; }
+
