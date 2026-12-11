@@ -148,6 +148,23 @@ function instalarActivadores() {
   nuevo().everyDays(1).atHour(7).create();   // respaldo
 }
 
+/* ---------- Instalación ---------- */
+
+/** Ejecutar una sola vez desde el editor: carga el histórico, lo completa y programa las actualizaciones. */
+function instalar() {
+  crearHojas();
+  const hoja = hoja_('sorteos', COLUMNAS);
+  if (hoja.getLastRow() === 1) {
+    const csv = UrlFetchApp.fetch('https://straikker98.github.io/baloto-historico/sorteos.csv').getContentText();
+    const filas = Utilities.parseCsv(csv.trim()).slice(1)
+      .map(f => f.map((v, i) => (i === 0 || i === 2 ? v : Number(v))));
+    hoja.getRange(2, 1, filas.length, COLUMNAS.length).setValues(filas);
+  }
+  completarFaltantes();
+  instalarActivadores();
+  Logger.log('Listo: ' + (hoja.getLastRow() - 1) + ' filas en la hoja.');
+}
+
 /* ---------- API de solo lectura ---------- */
 
 function doGet() {
